@@ -72,7 +72,7 @@ for (const file of pages) {
     if (!/\swidth="/.test(m[0]) || !/\sheight="/.test(m[0])) { if (!/data-zoom-img/.test(m[0])) err(rel, "img without width/height (layout shift): " + m[0].slice(0, 80)); }
   }
   if (/\sstyle="/.test(html)) err(rel, "inline style attribute (blocked by the Content Security Policy)");
-  if (/<script(?![^>]*\bsrc=)(?![^>]*application\/ld\+json)[^>]*>/.test(html)) err(rel, "inline <script> (blocked by the Content Security Policy)");
+  if (/<script(?![^>]*\bsrc=)(?![^>]*application\/(?:ld\+)?json)[^>]*>/.test(html)) err(rel, "inline <script> (blocked by the Content Security Policy)");
 }
 
 // 5. Checkout settings are well-formed when filled in.

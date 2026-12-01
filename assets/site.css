@@ -793,3 +793,6 @@ html:has(.menu:popover-open), html:has(dialog[open]) { overflow: hidden; }
 .choices { margin-block: 1.5rem; padding: 1.25rem; border: 1px solid var(--rule); border-radius: var(--radius); scroll-margin-top: calc(var(--header-h) + 16px); }
 .choices__btns { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1rem; }
 .choices .btn[disabled] { opacity: .4; cursor: default; }
+.sticky .btn { white-space: nowrap; flex: none; }
+/* /to-my-man: the card sits in a different spot in its box photo */
+.p-man .pin--2 { left: 22%; top: 74%; }

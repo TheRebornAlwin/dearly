@@ -4,10 +4,12 @@
   var doc = document, root = doc.documentElement, win = window;
   root.classList.add("js");
   var cfg = win.DEARLY_CONFIG || {};
+  // A page selling a different product overrides config.js with <script type="application/json" id="page-config">
+  try { var pc = doc.getElementById("page-config"), o = pc ? JSON.parse(pc.textContent) : {}; for (var k in o) cfg[k] = o[k]; } catch (e) {}
   var PIXEL_ID = "29461693903447213";
   var CONSENT_KEY = "dearly-consent";
   var PRICE = cfg.price || 49.99, CUR = cfg.currency || "USD";
-  var SHIP_MIN = 7, SHIP_MAX = 14, HOLIDAY_MARGIN = 21, XMAS_BY = 5; // days; order by Dec 5 for Christmas
+  var SHIP_MIN = cfg.shipMin || 7, SHIP_MAX = cfg.shipMax || 14, HOLIDAY_MARGIN = 21, XMAS_BY = 5; // days; order by Dec 5 for Christmas
   var fineHover = win.matchMedia("(hover: hover) and (pointer: fine)").matches, calm = win.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function store(k, v) {
@@ -30,7 +32,7 @@
     'https://connect.facebook.net/en_US/fbevents.js');
     fbq('init', PIXEL_ID);
     track('PageView');
-    track('ViewContent', { content_name: 'To My Beautiful Girlfriend Infinity Heart Necklace', content_type: 'product', content_ids: [String(cfg.variantId || 'dearly-necklace')], value: PRICE, currency: CUR });
+    track('ViewContent', { content_name: cfg.name || 'To My Beautiful Girlfriend Infinity Heart Necklace', content_type: 'product', content_ids: [String(cfg.variantId || 'dearly-necklace')], value: PRICE, currency: CUR });
   }
   // Pixel plus server copy, deduped by event_id.
   function track(ev, data) {
@@ -107,7 +109,8 @@
   var addDays = function (d, n) { var x = new Date(d); x.setDate(x.getDate() + n); return x; };
   var eta = doc.querySelector("[data-eta] span");
   if (eta) {
-    var e1 = addDays(today, SHIP_MIN), e2 = addDays(today, SHIP_MAX);
+    var shipBy = cfg.businessDays ? function (d, n) { var x = new Date(d); while (n > 0) { x.setDate(x.getDate() + 1); if (x.getDay() % 6) n--; } return x; } : addDays;
+    var e1 = shipBy(today, SHIP_MIN), e2 = shipBy(today, SHIP_MAX);
     var e2s = e1.getMonth() === e2.getMonth() ? String(e2.getDate()) : fmt(e2);
     eta.innerHTML = "Free shipping, arrives <strong>" + fmt(e1) + " to " + e2s + "</strong>";
   }

@@ -674,3 +674,14 @@ Two owner briefs, built from the target-market research (buyer: a man 20 to 45 w
   - Lighthouse now: mobile 96, desktop 100.
   - The owner says the delivery times are fine as they are.
 - Nov 14: the customer-facing email is support@givedearly.com (Cloudflare Email Routing). The owner's Gmail must never appear on anything a customer sees. The live site was crawled clean, including decoding Cloudflare's email obfuscation. Shopify's own policy pages and store email (Settings > Store details) are changed in the Shopify admin, not here.
+
+### Dec 1: /to-my-man (second product)
+- **Page:** to-my-man.html is the To My Man Cuban Chain Promise Necklace page. It's hand-maintained, NOT generated, with the same sections and components as index.html.
+- **Buyer:** a woman buying for her boyfriend.
+- **Copy:** the new "Will he wear it?" section (#wear) and the first two FAQs answer her main objections ("will he wear it", "is it cheesy").
+- **Product:** Shopify variant 63810031943761. A `<script type="application/json" id="page-config">` block overrides config.js: variantId, pixel content name, and 8 to 13 BUSINESS days for the ETA. site.js merges it.
+- **Images:**
+  - tools/images_man.py builds images/man-* from AliExpress item 3256808753424774 plus our "Promise Necklace Gift Box.png".
+  - The video is images/man-unbox-868.* (Kling lid-opening clip, watermark cropped, boomerang loop).
+- **Reviews:** none yet. reviews.js is NOT loaded on this page, so the section and rating stay hidden. Never reuse the girlfriend reviews here.
+- **Policy links:** policy links open in a new tab, because the policy pages' "Back"/"Buy now" lead to the girlfriend page. The wordmark scrolls to the top, so nothing links home.
