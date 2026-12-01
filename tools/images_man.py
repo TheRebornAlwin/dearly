@@ -1,6 +1,6 @@
 """Build the /to-my-man images from the supplier photos.
 
-    python tools/images_man.py <unzipped-supplier-folder> <edited-box-photo.png>
+    python tools/images_man.py <unzipped-supplier-folder> <edited-box-photo.png> [wide-worn-photo.png]
 
 The supplier folder is AliExpress item 3256808753424774 (main_images/1..6.jpeg). The box photo is
 our own edit ("Promise Necklace Gift Box.png"). Writes images/man-<name>-<width>.avif and .jpg,
@@ -43,15 +43,22 @@ for name, path in PHOTOS.items():
         r.save(OUT / f"{name}-{w}.jpg", quality=86, subsampling=0, optimize=True, progressive=True)
     print("built", name)
 
-# Desktop worn band (same 1886:834 shape as the girlfriend page): chin, chain and hand from man-hold
-im = load(PHOTOS["man-hold"])
-# chain mid-frame, headline over the dark tee
-top = round(im.height * 0.37); band = im.crop((0, top, im.width, top + round(im.width * 834 / 1886)))
-for w in [800, 1200, 1600]:
-    r = band if w == band.width else band.resize((w, round(band.height * w / band.width)), Image.LANCZOS)
-    r.save(OUT / f"man-worn-wide-{w}.avif", quality=62, subsampling="4:2:0", speed=2)
-    r.save(OUT / f"man-worn-wide-{w}.jpg", quality=86, subsampling=0, optimize=True, progressive=True)
-print("built man-worn-wide")
+# Worn section: the sharper wide photo of the chain held at the neck (owner's download, Dec 1),
+# passed as the optional third argument. Desktop gets it whole; phones get a square from its middle.
+WIDE = pathlib.Path(sys.argv[3]) if len(sys.argv) > 3 else None
+if WIDE:
+    band = grade(Image.open(WIDE).convert("RGB"))
+    for w in [800, 1200, 1600, band.width]:
+        r = band if w == band.width else band.resize((w, round(band.height * w / band.width)), Image.LANCZOS)
+        r.save(OUT / f"man-worn-wide-{w}.avif", quality=62, subsampling="4:2:0", speed=2)
+        r.save(OUT / f"man-worn-wide-{w}.jpg", quality=86, subsampling=0, optimize=True, progressive=True)
+    h = band.height; x = round(band.width * 0.42 - h / 2)  # hand, chain and neck
+    sq = band.crop((x, 0, x + h, h))
+    for w in [400, 800, h]:
+        r = sq if w == h else sq.resize((w, w), Image.LANCZOS)
+        r.save(OUT / f"man-worn-sq-{w}.avif", quality=62, subsampling="4:2:0", speed=2)
+        r.save(OUT / f"man-worn-sq-{w}.jpg", quality=86, subsampling=0, optimize=True, progressive=True)
+    print("built man-worn-wide and man-worn-sq from", WIDE.name, band.size)
 
 box = load(BOX)
 th = box.resize((132, 132), Image.LANCZOS); th.save(OUT / "man-thumb-132.avif", quality=70, speed=4); th.save(OUT / "man-thumb-132.jpg", quality=86, optimize=True)
