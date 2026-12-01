@@ -286,6 +286,7 @@ button { font: inherit; color: inherit; }
 /* ---------- Statement band ---------- */
 .statement { background: var(--ink); color: var(--paper-raised); padding-block: var(--pad); }
 .statement .lead { color: color-mix(in srgb, var(--paper) 78%, transparent); }
+.statement--white .lead { color: var(--paper-raised); } /* /to-my-man: the line under the headline in the same white as the headline */
 
 /* ---------- Reading the card ---------- */
 .reading { background: var(--night); color: var(--paper-raised); padding-block: var(--pad); }
