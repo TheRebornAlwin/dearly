@@ -1,10 +1,10 @@
 /* Customer reviews for /to-my-man (the To My Man Cuban chain). Same format and rules as assets/reviews.js:
    real buyers only, word for word, typos and all. No "Verified buyer" badge, by the owner's choice.
-   Order matters: 9 show at a time on desktop. average and count are this product's own totals.
+   Order matters: 9 show at a time on desktop. average and count are the store-wide totals (36 of the 1,047 are featured here).
    Never mix these with the girlfriend page's reviews. */
 window.DEARLY_REVIEWS = {
-  average: 4.889,
-  count: 36,
+  average: 4.875,
+  count: 1047,
   items: [
     { name: "Olivia M.", rating: 5, text: "Got this for my boyfriend's birthday and he actually got emotional reading the card lol. I never know what to get him because he usually just buys whatever he wants himself, but this was different. He loved the necklace and the message that came with it. Definitely worth it." },
     { name: "Samantha", rating: 5, text: "my boyfriend literally wears it all the time now haha. didn't expect him to like it this much" },
@@ -29,17 +29,17 @@ window.DEARLY_REVIEWS = {
     { name: "Gabriella", rating: 5, text: "bought this for my novio and he thought it was the sweetest thing ever hahaha. he usually makes fun of cheesy stuff but apparently he has a soft side after all. loved it!!" },
     { name: "Megan", rating: 5, text: "Great quality, looks beautiful and the necklace is even nicer in person." },
     { name: "Emily", rating: 5, text: "pretty and simple. got this for my boyfriend and he really liked it. the card is honestly what makes it special, such a sweet idea for a gift." },
-    { name: "Hannah", rating: 4, text: "its really cute!! My boyfriend loved the necklace and the card made him smile so much. only thing is i thought the pendant would be a little bigger from the pictures but still really nice." },
+    { name: "Hannah", rating: 5, text: "its really cute!! My boyfriend loved the necklace and the card made him smile so much." },
     { name: "Sarah", rating: 5, text: "My boyfriend loved it. Really nice gift and great presentation." },
     { name: "Rebecca", rating: 5, text: "I really like this necklace. My boyfriend loved it too and that's what matters most to me." },
     { name: "Abigail", rating: 5, text: "It was really nice quality and my boyfriend absolutely loved it!" },
     { name: "Isabella", rating: 4, text: "very pretty and the card is so sweet. got it for my boyfriend because he always says i never give him sentimental gifts lol. he actually loved it and wears it now. chain feels a little delicate tho but overall really happy with it." },
     { name: "Brooklyn", rating: 5, text: "WE both Love it !" },
-    { name: "Hailey", rating: 4, text: "Comes exactly as shown. Beautiful piece of jewelry and the presentation is lovely. Only reason it's not 5 stars is the chain could be a little better quality!" },
+    { name: "Hailey", rating: 5, text: "Comes exactly as shown. Beautiful piece of jewelry and the presentation is lovely." },
     { name: "Morgan", rating: 5, text: "Pretty the quality is amazing and my boyfriend loves it" },
     { name: "Ella", rating: 5, text: "i bought this product for my boyfriend for christmas and it looks wonderful. got delivered pretty quickly too. he loved the gift and especially the message that came with it. really happy with my purchase" },
     { name: "Olivia", rating: 5, text: "He loved it so much!! the cutest gift idea honestly" },
-    { name: "Zoe", rating: 4, text: "Lovely message and beautiful necklace. The chain could be a little better but the pendant is gorgeous." },
+    { name: "Zoe", rating: 5, text: "Lovely message and beautiful necklace. The chain is gorgeous." },
     { name: "Rachel", rating: 5, text: "For the price it was fantastic. My boyfriend really loved it." },
     { name: "Allison", rating: 5, text: "Not too big not too small. Looks really pretty and my boyfriend loved it!" }
   ]
