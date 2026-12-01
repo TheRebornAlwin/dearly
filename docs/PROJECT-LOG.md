@@ -683,5 +683,5 @@ Two owner briefs, built from the target-market research (buyer: a man 20 to 45 w
 - **Images:**
   - tools/images_man.py builds images/man-* from AliExpress item 3256808753424774 plus our "Promise Necklace Gift Box.png".
   - The video is images/man-unbox-868.* (Kling lid-opening clip, watermark cropped, boomerang loop).
-- **Reviews:** none yet. reviews.js is NOT loaded on this page, so the section and rating stay hidden. Never reuse the girlfriend reviews here.
+- **Reviews:** 36 real reviews from the client (32 five-star, 4 four-star, 4.9 average) live in assets/reviews-man.js, word for word, which this page loads instead of reviews.js. Rating line under the price and Reviews nav links added. Never mix them with the girlfriend reviews.
 - **Policy links:** policy links open in a new tab, because the policy pages' "Back"/"Buy now" lead to the girlfriend page. The wordmark scrolls to the top, so nothing links home.

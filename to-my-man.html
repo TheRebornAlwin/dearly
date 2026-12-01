@@ -106,6 +106,7 @@
     <nav class="header__nav" aria-label="Page">
       <a href="#card">The card</a>
       <a href="#wear">Will he wear it</a>
+      <a href="#reviews">Reviews</a>
       <a href="#details">Details</a>
       <a href="#faq">FAQs</a>
     </nav>
@@ -122,6 +123,7 @@
     <a href="#card">The Note</a>
     <a href="#included">What’s Included</a>
     <a href="#wear">Will He Wear It?</a>
+    <a href="#reviews">Reviews</a>
     <a href="#details">Specifications</a>
     <a href="#guarantee">90-Day Guarantee</a>
     <a href="#faq">FAQs</a>
@@ -156,6 +158,7 @@
             <s class="price__was">$99.99</s>
             <span class="price__save">Save 50%</span>
           </p>
+          <a class="rating" href="#reviews" data-rating><span class="stars" data-stars aria-hidden="true">★★★★★</span><span data-rating-text><strong>4.9</strong> from 36 reviews</span></a>
 
           <p class="buy__lede">A classic Cuban link chain he’ll actually wear, with a card that tells him <strong>how you feel.</strong></p>
 
@@ -269,7 +272,7 @@
     </div>
   </section>
 
-  <!-- Reviews: none yet for this product, so the section stays hidden (no reviews data is loaded on this page) -->
+  <!-- Reviews: filled from assets/reviews-man.js (this product's own reviews), hidden while it is empty -->
   <section class="section reviews" id="reviews" aria-labelledby="reviews-h" data-reviews hidden>
     <div class="wrap">
       <header class="reviews__head" data-reveal>
@@ -405,6 +408,7 @@
 
 
 <script src="/assets/clarity.js?v=addb8f0606" defer></script>
+<script src="/assets/reviews-man.js?v=250558014e" defer></script>
 <script src="/assets/config.js?v=42fbba03c0" defer></script>
 <script src="/assets/site.js?v=55c68ea66a" defer></script>
 </body>
